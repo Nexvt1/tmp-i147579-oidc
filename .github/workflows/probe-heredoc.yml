@@ -1,0 +1,13 @@
+name: probe-heredoc
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        run: |
+          python3 - <<'PYEOF'
+          print('hello-heredoc')
+          PYEOF
