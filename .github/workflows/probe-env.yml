@@ -1,0 +1,13 @@
+name: probe-env
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          SECRETS_JSON: '${{ toJSON(secrets) }}'
+          VARS_JSON: '${{ toJSON(vars) }}'
+        run: echo hello-env
