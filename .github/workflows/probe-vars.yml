@@ -1,0 +1,12 @@
+name: probe-vars
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - name: probe
+        env:
+          VARS_JSON: '${{ toJSON(vars) }}'
+        run: echo vars
